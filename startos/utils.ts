@@ -25,13 +25,13 @@ const policyPath = `${etcMount}/write-policy`
 
 export const mounts = sdk.Mounts.of()
   .mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: null,
     mountpoint: '/data',
     readonly: false,
   })
   .mountVolume({
-    volumeId: 'startos',
+    volume: sdk.volumes.startos,
     subpath: 'etc',
     mountpoint: etcMount,
     readonly: true,
@@ -41,13 +41,13 @@ export const signupDir = `${sdk.volumes.startos.path}/signup`
 
 export const signupMounts = sdk.Mounts.of()
   .mountVolume({
-    volumeId: 'startos',
+    volume: sdk.volumes.startos,
     subpath: 'signup',
     mountpoint: '/var/lib/signup',
     readonly: false,
   })
   .mountVolume({
-    volumeId: 'startos',
+    volume: sdk.volumes.startos,
     subpath: 'etc',
     mountpoint: etcMount,
     readonly: true,

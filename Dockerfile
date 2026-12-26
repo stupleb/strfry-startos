@@ -1,4 +1,4 @@
-FROM docker.io/library/alpine:3.24 AS build
+FROM docker.io/library/alpine:3.25 AS build
 
 RUN apk add --no-cache \
     linux-headers \
@@ -41,7 +41,7 @@ RUN go mod download
 COPY strfry-signup/ ./
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build -trimpath -ldflags='-s -w' -o /strfry-signup .
 
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 
 RUN apk add --no-cache \
     lmdb \
